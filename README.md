@@ -10,14 +10,39 @@ A Claude Code plugin that keeps Claude work in a **Notion** "Sessions & Tasks" t
 
 ## Install
 
-Needs Claude Code with the Notion connector.
+### 1. What you need
+
+- **Claude Code** (desktop app or CLI)
+- **The Notion connector in Claude.** The skills read and write your tracker through it. Without it they can't do anything.
+- **Edit access to the tracker** in your Notion workspace (ask its owner to share the tracker page with you).
+
+### 2. Connect Notion to Claude
+
+Pick one:
+
+- **Claude desktop app or claude.ai (easiest):** Settings → **Connectors** → **Notion** → **Connect**. Sign in to Notion, pick your workspace, and allow access to the tracker page (or the whole workspace). Claude Code signed in with the same Claude account uses this connector too.
+- **Claude Code CLI only:** add Notion's hosted MCP server, then sign in:
+
+  ```bash
+  claude mcp add --transport http notion https://mcp.notion.com/mcp
+  ```
+
+  Then inside Claude Code run `/mcp`, pick **notion**, and finish the Notion sign-in in your browser.
+
+Check it worked: ask Claude *"search Notion for Sessions & Tasks"*. It should find your tracker database. If it says it has no Notion tools, the connector isn't connected in this session.
+
+### 3. Install the plugin
 
 ```bash
 claude plugin marketplace add Kenthjosh/notion-project-tracker-skill
 claude plugin install notion-project-tracker@notion-project-tracker-skill
 ```
 
-Then run `/notion-project-tracker:create-notion-project` once per tracker (new or existing) to write your `~/.claude/notion-project-tracker.json`.
+(Inside Claude Code: `/plugin marketplace add Kenthjosh/notion-project-tracker-skill`, then `/plugin install notion-project-tracker@notion-project-tracker-skill`.) Start a new Claude session afterwards so the skills load.
+
+### 4. Register your tracker
+
+Run `/notion-project-tracker:create-notion-project` once per tracker (new or existing). It writes `~/.claude/notion-project-tracker.json`, which tells the other skills which tracker belongs to which folder.
 
 ## How to use
 

@@ -1,6 +1,6 @@
 {
   "name": "notion-project-tracker",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Notion work tracker for Claude sessions: /create-notion-project, /notion-task-handoff, /notion-session-status-sync. Every task is recorded before work starts; every status change is logged.",
   "author": { "name": "Kenthjosh" }
 }
