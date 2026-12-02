@@ -10,10 +10,9 @@ A Claude Code plugin that keeps Claude work in a **Notion** "Sessions & Tasks" t
 
 ## Install
 
-Needs Claude Code with the Notion connector, and git access to this private repo.
+Needs Claude Code with the Notion connector.
 
 ```bash
-gh auth setup-git
 claude plugin marketplace add Kenthjosh/notion-project-tracker-skill
 claude plugin install notion-project-tracker@notion-project-tracker-skill
 ```
