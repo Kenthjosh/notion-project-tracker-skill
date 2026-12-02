@@ -1,0 +1,11 @@
+{
+  "name": "notion-project-tracker-skill",
+  "owner": { "name": "Kenthjosh" },
+  "plugins": [
+    {
+      "name": "notion-project-tracker",
+      "source": "./plugins/notion-project-tracker",
+      "description": "Track every Claude task in a Notion work tracker: create the tracker, add tasks before work starts, keep statuses in sync with live sessions, and log every status change."
+    }
+  ]
+}
